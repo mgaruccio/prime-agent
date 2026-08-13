@@ -194,6 +194,23 @@ describe("AuthStorage", () => {
 			expect(apiKey).toBe("literal_api_key_value");
 		});
 
+		test("uses stored xAI OAuth access token without XAI_API_KEY", async () => {
+			delete process.env.XAI_API_KEY;
+			writeAuthJson({
+				xai: {
+					type: "oauth",
+					access: "xai-oauth-access",
+					refresh: "xai-oauth-refresh",
+					expires: Date.now() + 60_000,
+				},
+			});
+
+			authStorage = AuthStorage.create(authJsonPath);
+
+			await expect(authStorage.getApiKey("xai")).resolves.toBe("xai-oauth-access");
+			expect(authStorage.hasAuth("xai")).toBe(true);
+		});
+
 		test("prime inference falls back to Prime CLI config when enabled", async () => {
 			const primeConfigPath = join(tempDir, "prime-config.json");
 			writeFileSync(primeConfigPath, JSON.stringify({ api_key: "prime-cli-key" }));

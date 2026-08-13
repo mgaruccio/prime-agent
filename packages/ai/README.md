@@ -1167,6 +1167,7 @@ import {
   loginAnthropic,
   loginOpenAICodex,
   loginGitHubCopilot,
+  loginXai,
   loginGeminiCli,
 
   // Token management

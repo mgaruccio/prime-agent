@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Added Grok 4.6 to the xAI catalog with Responses API support, image input, and xhigh reasoning.
+- Added xAI SuperGrok / X Premium device-code OAuth so stored xAI account credentials work without `XAI_API_KEY`.
 
 ## [0.7.2] - 2026-08-11
 

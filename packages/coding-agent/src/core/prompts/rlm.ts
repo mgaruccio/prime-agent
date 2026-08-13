@@ -48,6 +48,7 @@ export function buildChildAgentDoctrine(options: ChildAgentDoctrineOptions): str
 
 	const lines = [
 		`You are a child agent spawned by ${options.parentAgent ?? "your parent agent"}. Task prompts are labeled \`[task from parent]\`.`,
+		"Keep replies compact: return conclusions, exact evidence or artifact references, checks, and unresolved risks. Do not send raw logs or broad excerpts unless the parent explicitly requests them.",
 	];
 	if (hasAgentMessage && hasIpython) {
 		lines.push(
@@ -189,6 +190,9 @@ export function buildSubagentGuidance(
 		lines.push("Use `agent_observe` for bounded transcript inspection.");
 	}
 	lines.push(
+		"Use sub-agents as context boundaries. Before broad repository discovery, multi-source research, long logs, or other context-heavy exploration, delegate a bounded independent slice instead of loading raw material into the parent loop.",
+		"Give each child a minimal brief: task, acceptance criteria, constraints, relevant paths or interfaces, and required return format. Do not forward the full conversation or unrelated context.",
+		"Require compact returns through a message or file: conclusions, exact evidence or artifact references, checks, and unresolved risks. Keep raw logs and transcripts in the child context; use bounded observation only when needed.",
 		"Have children write files and read those files for fan-in.",
 		"Delegate parallel context-heavy research or independent implementation; do a single known lookup, edit, or command inline.",
 	);

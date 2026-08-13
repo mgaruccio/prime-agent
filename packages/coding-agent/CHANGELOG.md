@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Fixed URLs not opening on click in fullscreen mode on terminals such as Ghostty; clicking a link in the transcript, dock, or overlays now opens it in the browser.
+- Changed subagent guidance to keep context-heavy exploration out of the parent loop through minimal task briefs and compact evidence-based returns.
 
 ## [0.7.2] - 2026-08-11
 

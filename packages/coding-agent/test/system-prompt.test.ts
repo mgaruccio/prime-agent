@@ -152,6 +152,7 @@ describe("buildRlmPrompt", () => {
 		expect(withoutCapabilities).not.toContain("agent_message.send");
 		expect(withoutCapabilities).not.toContain("agent_message.list_agents");
 		expect(withoutCapabilities).not.toContain("agent_observe");
+		expect(withoutCapabilities).toContain("Keep replies compact");
 
 		const systemPromptWithoutCapabilities = buildSystemPrompt({
 			selectedTools: ["ipython"],
@@ -455,6 +456,9 @@ describe("buildSystemPrompt", () => {
 		expect(prompt).toContain("session_dir");
 		expect(prompt).toContain("agent_observe");
 		expect(prompt).toContain("restricted to your parent, siblings, and direct children");
+		expect(prompt).toContain("Use sub-agents as context boundaries");
+		expect(prompt).toContain("Do not forward the full conversation or unrelated context");
+		expect(prompt).toContain("Require compact returns through a message or file");
 	});
 
 	test("omits ipython-only subagent guidance when ipython is inactive", () => {

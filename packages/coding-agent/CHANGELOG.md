@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed model listing to show `unbounded` when a catalog entry has no published output limit.
+- Fixed `/refine` output budgets treating `maxTokens <= 0` as a real cap instead of unbounded.
 - Fixed URLs not opening on click in fullscreen mode on terminals such as Ghostty; clicking a link in the transcript, dock, or overlays now opens it in the browser.
 
 ## [0.7.2] - 2026-08-11

@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Added Grok 4.6 to the xAI catalog with Responses API support, image input, and xhigh reasoning.
+- Added Grok 4.6 to the xAI catalog with Responses API support, image input, xhigh reasoning, and unbounded output (`maxTokens: 0`).
 
 ## [0.7.2] - 2026-08-11
 

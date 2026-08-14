@@ -2161,9 +2161,10 @@ async function generateModels() {
 			cacheRead: 0.5,
 			cacheWrite: 0,
 		},
-		// Same 500k window/output metadata as grok-4.5.
+		// 500k context. maxTokens <= 0 is the unbounded-output sentinel
+		// (xAI: "No text output limit"); buildBaseOptions omits max_output_tokens.
 		contextWindow: 500000,
-		maxTokens: 500000,
+		maxTokens: 0,
 		compat: { supportsLongCacheRetention: false },
 	};
 	if (grok46Index >= 0) {
